@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Kado - Food Health Analyzer</title>
+    <title id="page-title">Balshoo Food - Food Health Analyzer</title>
     
     <!-- Open Graph meta tags for rich link previews (WhatsApp, Facebook, etc.) -->
-    <meta property="og:site_name" content="Kado - Food Health Analyzer">
+    <meta property="og:site_name" content="Balshoo Food - Food Health Analyzer">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="View Product in Kado" id="og-title">
-    <meta property="og:description" content="Analyze this product's health score in Kado" id="og-description">
+    <meta property="og:title" content="View Product in Balshoo Food" id="og-title">
+    <meta property="og:description" content="Analyze this product's health score in Balshoo Food" id="og-description">
     <meta property="og:image" content="https://gitsamer.github.io/App/kado/assets/kado-icon.jpg" id="og-image">
     <meta property="og:url" content="" id="og-url">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="View Product in Kado" id="twitter-title">
-    <meta name="twitter:description" content="Analyze this product's health score in Kado" id="twitter-description">
+    <meta name="twitter:title" content="View Product in Balshoo Food" id="twitter-title">
+    <meta name="twitter:description" content="Analyze this product's health score in Balshoo Food" id="twitter-description">
     <meta name="twitter:image" content="https://gitsamer.github.io/App/kado/assets/kado-icon.jpg" id="twitter-image">
     
     <style>
@@ -192,10 +192,10 @@
 <body>
     <div class="container">
         <div class="logo">
-            <img src="../assets/kado-icon.jpg" alt="Kado Logo" id="logo-img">
+            <img src="../assets/balshoo-food-icon.png" alt="Balshoo Food Logo" id="logo-img">
         </div>
         
-        <h1 class="app-name">Kado</h1>
+        <h1 class="app-name">Balshoo Food</h1>
         <p class="tagline">Food Health Analyzer</p>
         
         <div id="loading" class="loading">
@@ -215,13 +215,13 @@
         </div>
         
         <button id="open-app-btn" class="btn btn-primary" onclick="openInApp()">
-            Open in Kado App
+            Open in Balshoo Food App
         </button>
         
         <a href="https://play.google.com/store/apps/details?id=com.balshoo.reko_app" 
            class="btn btn-secondary" 
            target="_blank">
-            Download Kado
+            Download Balshoo Food
         </a>
     </div>
     
@@ -277,9 +277,9 @@
             // Product name
             const productName = product.product_name || product.product_name_en || 'Unknown Product';
             document.getElementById('product-name').textContent = productName;
-            document.getElementById('page-title').textContent = `${productName} - Kado`;
-            document.getElementById('og-title').setAttribute('content', `${productName} - View in Kado`);
-            document.getElementById('twitter-title').setAttribute('content', `${productName} - View in Kado`);
+            document.getElementById('page-title').textContent = `${productName} - Balshoo Food`;
+            document.getElementById('og-title').setAttribute('content', `${productName} - View in Balshoo Food`);
+            document.getElementById('twitter-title').setAttribute('content', `${productName} - View in Balshoo Food`);
             
             // Brand
             const brand = product.brands || '';
@@ -308,7 +308,7 @@
             scoreBadge.className = `score-badge ${scoreClass}`;
             
             // Update meta descriptions
-            const description = `${productName} - Health Score: ${scoreText}. Analyze with Kado.`;
+            const description = `${productName} - Health Score: ${scoreText}. Analyze with Balshoo Food.`;
             document.getElementById('og-description').setAttribute('content', description);
             document.getElementById('twitter-description').setAttribute('content', description);
             

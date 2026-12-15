@@ -1,9 +1,9 @@
-// Kado App Configuration
+// Balshoo Food (formerly Kado) website configuration
 // Update this file to change pricing, contact info, and other details across the site
 
 const KadoConfig = {
   // Contact & Support
-  supportEmail: "support.kado@balshoo.com",
+  supportEmail: "food@balshoo.com",
   websiteUrl: "https://www.balshoo.com",
   instagramUrl: "https://www.instagram.com/kado_health",
   
@@ -27,9 +27,9 @@ const KadoConfig = {
 
   // App Store Links
   storeLinks: {
-    playStore: "https://play.google.com/store/apps/details?id=com.balshoo.kado", // Update when published
+    playStore: "https://play.google.com/store/apps/details?id=com.balshoo.reko_app", // the real Android id
     appStore: "coming-soon", // Will be updated when published
-    playStoreAvailable: true,
+    playStoreAvailable: false, // not public until production access; set true at launch
     appStoreAvailable: false
   },
   
@@ -69,8 +69,8 @@ const KadoConfig = {
   
   // App Info
   appInfo: {
-    name: "Kado",
-    tagline: "Your Personal Food Health Analyzer",
+    name: "Balshoo Food",
+    tagline: "Food scanner & health diary",
     category: "Health & Fitness",
     version: "1.0.0",
     size: {
