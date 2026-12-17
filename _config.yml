@@ -1,2 +1,4 @@
-# GitHub Pages Configuration
+# GitHub Pages configuration
 include: [".well-known"]
+# Repository notes, not pages
+exclude: ["README.md", "STORE_ASSETS_GUIDE.md"]
