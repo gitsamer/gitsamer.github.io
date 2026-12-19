@@ -5,7 +5,7 @@ const KadoConfig = {
   // Contact & Support
   supportEmail: "food@balshoo.com",
   websiteUrl: "https://www.balshoo.com",
-  instagramUrl: "https://www.instagram.com/kado_health",
+  instagramUrl: "https://www.instagram.com/balshoo_health",
   
   // Pricing - THE ONE PLACE TO CHANGE KADO PRICES ON THE WEBSITE.
   // Keep in step with App Store Connect (the price reference) and Google Play.
