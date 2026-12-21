@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Balshoo Food — Your Account</title>
+  <link rel="icon" href="assets/balshoo-food-icon.png">
+  <style>
+    :root { --green:#4CAF50; --dark:#2E7D32; --light:#E8F5E9; --text:#212121; --muted:#757575; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+           background:#FAFAFA; color:var(--text); padding:24px 16px;
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+    .card { width:100%; max-width:420px; background:#fff; border-radius:16px; padding:32px 28px;
+            box-shadow:0 4px 24px rgba(0,0,0,.08); text-align:center; }
+    .brand { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:24px;
+             font-weight:700; font-size:18px; color:var(--dark); }
+    .brand img { width:40px; height:40px; border-radius:10px; }
+    h1 { font-size:22px; margin:0 0 12px; }
+    p { color:var(--muted); line-height:1.55; margin:0 0 16px; }
+    p b { color:var(--text); }
+    form { text-align:left; margin-top:8px; }
+    label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
+    input { width:100%; padding:12px 14px; font-size:16px; border:1px solid #ccc; border-radius:10px; }
+    input:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 3px var(--light); }
+    .show { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); margin-top:10px; }
+    .show input { width:auto; }
+    button { width:100%; margin-top:20px; padding:14px; font-size:16px; font-weight:600; color:#fff;
+             background:var(--green); border:0; border-radius:10px; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:default; }
+    .error { color:#C62828; font-size:14px; margin-top:12px; min-height:1em; }
+    .icon { font-size:44px; margin-bottom:8px; }
+    .help { font-size:13px; margin-top:24px; }
+    .help a { color:var(--dark); }
+    .spinner { width:32px; height:32px; margin:12px auto; border:3px solid var(--light);
+               border-top-color:var(--green); border-radius:50%; animation:spin 1s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><img src="assets/balshoo-food-icon.png" alt=""><span>Balshoo Food</span></div>
+    <div id="view"><div class="spinner" aria-label="Loading"></div></div>
+    <p class="help">Need help? <a href="mailto:food@balshoo.com">food@balshoo.com</a></p>
+  </main>
+
+  <noscript><p style="text-align:center">Please turn on JavaScript to use this link.</p></noscript>
+
+  <script>
+  // Handles the links in Balshoo Food's account emails (password reset,
+  // email check, email change). The email link carries mode, oobCode and
+  // the app's public key; nothing is stored on this page.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var mode = q.get('mode'), code = q.get('oobCode'), key = q.get('apiKey');
+    var view = document.getElementById('view');
+    var BASE = 'https://identitytoolkit.googleapis.com/v1/accounts:';
+
+    // Keep the one-time code out of the address bar and browser history.
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function show(icon, title, text) {
+      view.innerHTML = (icon ? '<div class="icon">' + icon + '</div>' : '') +
+        '<h1>' + title + '</h1><p>' + text + '</p>';
+    }
+    function call(method, body) {
+      return fetch(BASE + method + '?key=' + encodeURIComponent(key), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) {
+            var m = (j.error && j.error.message) || '';
+            var c = /^[A-Z_]+\b/.test(m) ? m.match(/^[A-Z_]+/)[0]
+              : ((j.error && j.error.status) || ('HTTP_' + r.status));
+            throw new Error(c);
+          }
+          return j;
+        });
+      });
+    }
+    function failed(e) {
+      var c = e && e.message ? e.message : 'UNKNOWN';
+      if (c === 'INVALID_OOB_CODE' || c === 'EXPIRED_OOB_CODE') {
+        show('⏱️', 'This link has expired',
+          'Links work once and only for a short time. Open Balshoo Food and ask for a new one.');
+      } else if (c === 'USER_DISABLED') {
+        show('🔒', 'This account is turned off', 'Please contact us at food@balshoo.com.');
+      } else if (c === 'EMAIL_NOT_FOUND' || c === 'USER_NOT_FOUND') {
+        show('❓', 'Account not found', 'This account no longer exists.');
+      } else {
+        show('⚠️', 'Something went wrong',
+          'Please try the link again, or ask for a new one in the app. (' + esc(c) + ')');
+      }
+    }
+
+    if (!mode || !code || !key) {
+      show('🔗', 'This link is incomplete',
+        'Please open the link straight from the email. If it still does not work, ask for a new one in Balshoo Food.');
+      return;
+    }
+
+    if (mode === 'resetPassword') {
+      call('resetPassword', { oobCode: code }).then(function (info) {
+        view.innerHTML =
+          '<h1>Choose a new password</h1>' +
+          '<p>For <b>' + esc(info.email || 'your account') + '</b></p>' +
+          '<form id="f" novalidate>' +
+          '<label for="p1">New password</label>' +
+          '<input id="p1" type="password" autocomplete="new-password" minlength="6" required>' +
+          '<label for="p2">Type it again</label>' +
+          '<input id="p2" type="password" autocomplete="new-password" minlength="6" required>' +
+          '<label class="show"><input id="sh" type="checkbox"> Show password</label>' +
+          '<button id="b" type="submit">Save new password</button>' +
+          '<div class="error" id="err" role="alert"></div></form>';
+        var p1 = document.getElementById('p1'), p2 = document.getElementById('p2');
+        var err = document.getElementById('err'), b = document.getElementById('b');
+        document.getElementById('sh').onchange = function () {
+          p1.type = p2.type = this.checked ? 'text' : 'password';
+        };
+        document.getElementById('f').onsubmit = function (ev) {
+          ev.preventDefault();
+          err.textContent = '';
+          if (p1.value.length < 6) { err.textContent = 'Use at least 6 characters.'; return; }
+          if (p1.value !== p2.value) { err.textContent = 'The two passwords are not the same.'; return; }
+          b.disabled = true; b.textContent = 'Saving…';
+          call('resetPassword', { oobCode: code, newPassword: p1.value }).then(function () {
+            show('✅', 'Password changed', 'Open Balshoo Food and log in with your new password.');
+          }).catch(function (e) {
+            if (e.message === 'WEAK_PASSWORD') {
+              err.textContent = 'Please choose a stronger password.';
+              b.disabled = false; b.textContent = 'Save new password';
+            } else { failed(e); }
+          });
+        };
+        p1.focus();
+      }).catch(failed);
+
+    } else if (mode === 'verifyEmail') {
+      call('update', { oobCode: code }).then(function () {
+        show('✅', 'Email confirmed', 'Thank you. Go back to Balshoo Food to continue.');
+      }).catch(failed);
+
+    } else if (mode === 'verifyAndChangeEmail') {
+      call('update', { oobCode: code }).then(function (r) {
+        show('✅', 'Email changed',
+          'Your account email is now <b>' + esc(r.email || 'updated') + '</b>. Use it the next time you log in.');
+      }).catch(failed);
+
+    } else if (mode === 'recoverEmail') {
+      call('resetPassword', { oobCode: code }).then(function (info) {
+        return call('update', { oobCode: code }).then(function () {
+          show('↩️', 'Email change undone',
+            'Your account email is back to <b>' + esc(info.email || 'your old address') + '</b>. ' +
+            'If you did not ask for the change, reset your password in Balshoo Food.');
+        });
+      }).catch(failed);
+
+    } else if (mode === 'revertSecondFactorAddition') {
+      call('update', { oobCode: code }).then(function () {
+        show('↩️', 'Second step removed',
+          'The added sign-in step was removed. If you did not add it, reset your password in Balshoo Food.');
+      }).catch(failed);
+
+    } else {
+      show('🔗', 'Unknown link', 'Please ask for a new link in Balshoo Food.');
+    }
+  })();
+  </script>
+</body>
+</html>
